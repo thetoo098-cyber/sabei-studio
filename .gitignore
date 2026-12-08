@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
+# Local Databases, Uploads & Runtime Data
+.recovery_checkpoint/
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/.session_secret
+data/uploads/
+data/tmp_media/
+data/demo_media/
+data/exports/
+data/backups/
+data/temp/
+logs/
+*.log
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

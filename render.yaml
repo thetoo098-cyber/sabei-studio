@@ -1,0 +1,65 @@
+# SABEI STUDIO v1.2 — Render Free HTTPS Web Service Blueprint (USD 0.00 / month)
+# Permanent Zero Spending Policy:
+# - Pairs Render Free Web Service (Docker, Singapore region) with Supabase Free PostgreSQL (DATABASE_URL).
+# - Primary authentication: Continue with Google restricted strictly to Thet & Mother allowlisted emails.
+# - Server video processing removed; permanent media storage & Google Drive remain disabled by default.
+services:
+  - type: web
+    name: sabei-studio
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: SABEI_ENV
+        value: production
+      - key: SABEI_COOKIE_SECURE
+        value: "1"
+      - key: SABEI_CSRF_ENABLED
+        value: "1"
+      - key: SABEI_ALLOW_STAFF_ONBOARDING
+        value: "0"
+      - key: SABEI_PERMANENT_STORAGE_ENABLED
+        value: "0"
+      - key: SABEI_STORAGE_BACKEND
+        value: ephemeral
+      - key: SABEI_GOOGLE_DRIVE_ENABLED
+        value: "0"
+      - key: SABEI_EMERGENCY_INTEGRATIONS_DISABLED
+        value: "0"
+      - key: SABEI_HOST_MEMORY_LIMIT_MB
+        value: "512"
+      - key: SABEI_SESSION_SECRET
+        generateValue: true
+      - key: SABEI_AI_COMPANY_DAILY_LIMIT
+        value: "120"
+      - key: SABEI_AI_EMPLOYEE_DAILY_LIMIT
+        value: "30"
+      - key: SABEI_AI_MONTHLY_REQUEST_LIMIT
+        value: "1500"
+      # Persistent PostgreSQL (Supabase Free Tier — Singapore ap-southeast-1 recommended)
+      - key: DATABASE_URL
+        sync: false
+      # Primary Authentication: Continue with Google (Exact Two-User Allowlist)
+      - key: GOOGLE_OAUTH_CLIENT_ID
+        sync: false
+      - key: GOOGLE_OAUTH_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_OAUTH_REDIRECT_URI
+        sync: false
+      - key: SABEI_THET_GOOGLE_EMAIL
+        sync: false
+      - key: SABEI_MOTHER_GOOGLE_EMAIL
+        sync: false
+      - key: SABEI_CORS_ORIGINS
+        sync: false
+      # Optional Emergency Technical Admin Recovery (Password Sign-In Fallback)
+      - key: SABEI_ADMIN_EMAIL
+        sync: false
+      - key: SABEI_ADMIN_PASSWORD
+        sync: false
+      - key: SABEI_ADMIN_NAME
+        value: Thet
+      - key: SABEI_BOOTSTRAP_TOKEN
+        sync: false
